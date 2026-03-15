@@ -36,6 +36,7 @@ struct ColorMatchResult: Identifiable, Hashable, Sendable {
 
 enum ColorMatcherState: Equatable {
     case capturing
+    case picking
     case sampleLocked
     case analyzing(ColorMatcherAnalysisPhase)
     case results
@@ -46,6 +47,13 @@ enum ColorMatcherState: Equatable {
 extension ColorMatcherState {
     var isAnalyzing: Bool {
         if case .analyzing = self {
+            return true
+        }
+        return false
+    }
+
+    var isPicking: Bool {
+        if case .picking = self {
             return true
         }
         return false
@@ -64,11 +72,14 @@ final class ColorMatcherViewModel {
     var sampleQuality: ColorMatchQuality = .good
     var sampleDiagnostics: ColorMatchDiagnostics = .empty
     var matchMethod: ColorMatchMethod = .deterministicCV
+    var pickingImage: UIImage?
     var isTorchOn = false
+    var isRefining = false
     var errorMessage: String?
 
     private let service: ColorMatchService
     private let timing: ColorMatcherTiming
+    private let catalogStore: SharedColorCatalogStore
     private var analysisTask: Task<Void, Never>?
     private var phaseTask: Task<Void, Never>?
     private var sampleFocusRect: ColorMatchFocusRect?
@@ -76,10 +87,12 @@ final class ColorMatcherViewModel {
 
     init(
         service: ColorMatchService = RemoteColorMatchService(),
-        timing: ColorMatcherTiming = .default
+        timing: ColorMatcherTiming = .default,
+        catalogStore: SharedColorCatalogStore = .shared
     ) {
         self.service = service
         self.timing = timing
+        self.catalogStore = catalogStore
     }
 
     var hasSample: Bool { sampleImage != nil }
@@ -134,16 +147,28 @@ final class ColorMatcherViewModel {
         state = .sampleLocked
         errorMessage = nil
         matches = []
+        isRefining = false
 
         analysisTask = Task {
-            if timing.captureConfirmationDuration > .zero {
-                try? await Task.sleep(for: timing.captureConfirmationDuration)
-            }
+            // Phase 1: Instant local matches from bundled catalog
+            let localMatches = await computeLocalMatches(hex: sampledHex)
             guard !Task.isCancelled else { return }
 
-            state = .analyzing(.readingSample)
-            startPhaseCycling()
+            if !localMatches.isEmpty {
+                matches = localMatches
+                matchMethod = .deterministicFallback
+                state = .results
+                isRefining = true
+            } else {
+                if timing.captureConfirmationDuration > .zero {
+                    try? await Task.sleep(for: timing.captureConfirmationDuration)
+                }
+                guard !Task.isCancelled else { return }
+                state = .analyzing(.readingSample)
+                startPhaseCycling()
+            }
 
+            // Phase 2: Refine with remote pipeline
             do {
                 let response = try await service.match(
                     image: sampleImage,
@@ -160,22 +185,44 @@ final class ColorMatcherViewModel {
                 matchMethod = response.matchMethod
 
                 if response.matches.isEmpty {
-                    matches = []
-                    state = .needsRetake
-                    return
+                    if matches.isEmpty {
+                        state = .needsRetake
+                    }
+                    // Keep local matches if remote returned nothing
+                } else {
+                    matches = response.matches
+                    state = .results
                 }
 
-                matches = response.matches
-                state = .results
+                isRefining = false
             } catch {
                 phaseTask?.cancel()
                 guard !Task.isCancelled else { return }
+
+                // If we have local matches, keep them and just stop refining
+                if !matches.isEmpty {
+                    isRefining = false
+                    return
+                }
+
                 let message = (error as? LocalizedError)?.errorDescription
                     ?? error.localizedDescription
                 errorMessage = message
                 state = .error(message)
+                isRefining = false
             }
         }
+    }
+
+    private func computeLocalMatches(hex: String) async -> [ColorMatchResult] {
+        var allColors: [PaintColor] = []
+        for brand in PaintBrand.supportedCases {
+            if let index = try? await catalogStore.loadBrandIndex(for: brand) {
+                allColors.append(contentsOf: index.allColors)
+            }
+        }
+        guard !allColors.isEmpty else { return [] }
+        return LocalColorMatcher.findClosestColors(hex: hex, in: allColors)
     }
 
     func cancelAnalysis() {
@@ -191,6 +238,7 @@ final class ColorMatcherViewModel {
         sampleQuality = .good
         sampleDiagnostics = .empty
         matchMethod = .deterministicCV
+        isRefining = false
         state = .sampleLocked
     }
 
@@ -201,12 +249,52 @@ final class ColorMatcherViewModel {
         matches = []
         sampleImage = nil
         sampleCropImage = nil
+        pickingImage = nil
         sampleWarnings = []
         sampleQuality = .good
         sampleDiagnostics = .empty
         matchMethod = .deterministicCV
+        isRefining = false
         sampleFocusRect = nil
         captureContext = nil
+    }
+
+    func startPicking(image: UIImage) {
+        cancelTasks()
+        matches = []
+        errorMessage = nil
+        sampleWarnings = []
+        sampleQuality = .good
+        sampleDiagnostics = .empty
+        matchMethod = .deterministicCV
+        sampleImage = nil
+        sampleCropImage = nil
+        pickingImage = image
+        state = .picking
+    }
+
+    func confirmPick(
+        image: UIImage,
+        normalizedPoint: CGPoint,
+        sampledHex: String,
+        captureContext: ColorMatchCaptureContext?
+    ) {
+        let radius = 0.015
+        let focusRect = ColorMatchFocusRect(
+            x: max(0, normalizedPoint.x - radius),
+            y: max(0, normalizedPoint.y - radius),
+            width: min(0.03, 1.0 - max(0, normalizedPoint.x - radius)),
+            height: min(0.03, 1.0 - max(0, normalizedPoint.y - radius))
+        )
+
+        pickingImage = nil
+
+        if setSample(image: image, focusRect: focusRect, captureContext: captureContext) {
+            // Use the eyedropper's sampled hex for local matching since it's
+            // the exact color the user saw under the crosshair
+            self.sampledHex = sampledHex
+            analyzeColor()
+        }
     }
 
     private func startPhaseCycling() {
@@ -247,7 +335,7 @@ final class ColorMatcherViewModel {
         if let focusRect {
             sampleRect = CGRect(
                 x: extent.origin.x + (extent.width * focusRect.x),
-                y: extent.origin.y + (extent.height * focusRect.y),
+                y: extent.origin.y + extent.height * (1.0 - focusRect.y - focusRect.height),
                 width: max(1, extent.width * focusRect.width),
                 height: max(1, extent.height * focusRect.height)
             ).intersection(extent)

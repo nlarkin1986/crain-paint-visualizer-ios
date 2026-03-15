@@ -30,6 +30,7 @@ struct ColorMatcherView: View {
     @State private var isImportingPhoto = false
     @State private var resultRevealTask: Task<Void, Never>?
     @State private var sampleHandoffTask: Task<Void, Never>?
+    @State private var pendingCaptureContext: ColorMatchCaptureContext?
 
     private let focusCornerRadius: CGFloat = 30
 
@@ -37,16 +38,18 @@ struct ColorMatcherView: View {
         _viewModel = State(initialValue: Self.makeViewModel())
     }
 
+    private var isPicking: Bool { viewModel.state.isPicking }
+
     var body: some View {
         ZStack {
             cameraLayer
                 .ignoresSafeArea()
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            topOverlay
+            if !isPicking { topOverlay }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            bottomInset
+            if !isPicking { bottomInset }
         }
         .animation(.spring(response: 0.34, dampingFraction: 0.9), value: viewModel.hasSample)
         .animation(.spring(response: 0.34, dampingFraction: 0.9), value: viewModel.state)
@@ -89,7 +92,31 @@ struct ColorMatcherView: View {
         .toast(isPresented: $showToast, message: toastMessage, icon: toastIcon)
     }
 
+    @ViewBuilder
     private var cameraLayer: some View {
+        if viewModel.state.isPicking, let pickingImage = viewModel.pickingImage {
+            EyedropperPickerView(
+                image: pickingImage,
+                onConfirm: { normalizedPoint, sampledHex in
+                    viewModel.confirmPick(
+                        image: pickingImage,
+                        normalizedPoint: normalizedPoint,
+                        sampledHex: sampledHex,
+                        captureContext: pendingCaptureContext
+                    )
+                    pendingCaptureContext = nil
+                },
+                onCancel: {
+                    pendingCaptureContext = nil
+                    viewModel.retake()
+                }
+            )
+        } else {
+            cameraLayerContent
+        }
+    }
+
+    private var cameraLayerContent: some View {
         GeometryReader { geometry in
             let focusRect = makeFocusRect(for: geometry.size)
             let hintY = min(focusRect.maxY + 58, geometry.size.height - 220)
@@ -215,16 +242,8 @@ struct ColorMatcherView: View {
         captureContext: ColorMatchCaptureContext? = nil
     ) {
         cameraEntryState = .initial
-        let focusRect = normalizedFocusRect(for: image)
-        let resolvedCaptureContext = captureContext ?? ColorMatchCaptureContext(source: source)
-
-        if viewModel.setSample(
-            image: image,
-            focusRect: focusRect,
-            captureContext: resolvedCaptureContext
-        ) {
-            viewModel.analyzeColor()
-        }
+        pendingCaptureContext = captureContext ?? ColorMatchCaptureContext(source: source)
+        viewModel.startPicking(image: image)
     }
 
     private func handleSelectedCapture(_ capture: CapturedPhoto) {
@@ -364,14 +383,28 @@ struct ColorMatcherView: View {
                     .scaleEffect(sampleHandoffVisible && viewModel.state == .sampleLocked ? 0.97 : 1, anchor: .topLeading)
 
                 if viewModel.state == .results {
-                    Text("\(viewModel.matches.count) matches")
-                        .font(theme.captionSmall.weight(.semibold))
-                        .foregroundStyle(theme.primary)
-                        .padding(.horizontal, theme.space12)
-                        .padding(.vertical, theme.space12)
-                        .background(theme.primary.opacity(0.1))
-                        .clipShape(Capsule())
-                        .accessibilityIdentifier("colorMatcher.matchesCount")
+                    HStack(spacing: theme.space8) {
+                        Text("\(viewModel.matches.count) matches")
+                            .font(theme.captionSmall.weight(.semibold))
+                            .foregroundStyle(theme.primary)
+
+                        if viewModel.isRefining {
+                            HStack(spacing: 4) {
+                                ProgressView()
+                                    .controlSize(.mini)
+                                Text("Refining…")
+                                    .font(theme.captionSmall)
+                                    .foregroundStyle(theme.mutedForeground)
+                            }
+                            .transition(.opacity)
+                        }
+                    }
+                    .padding(.horizontal, theme.space12)
+                    .padding(.vertical, theme.space12)
+                    .background(theme.primary.opacity(0.1))
+                    .clipShape(Capsule())
+                    .animation(.easeInOut(duration: 0.25), value: viewModel.isRefining)
+                    .accessibilityIdentifier("colorMatcher.matchesCount")
                 }
             }
         }
@@ -434,7 +467,7 @@ struct ColorMatcherView: View {
     @ViewBuilder
     private var sheetContent: some View {
         switch viewModel.state {
-        case .capturing:
+        case .capturing, .picking:
             EmptyView()
         case .sampleLocked:
             sampleLockedCard
@@ -598,7 +631,7 @@ struct ColorMatcherView: View {
     @ViewBuilder
     private var actionArea: some View {
         switch viewModel.state {
-        case .capturing, .sampleLocked:
+        case .capturing, .picking, .sampleLocked:
             EmptyView()
         case .analyzing:
             AppButton("Cancel Analysis", variant: .outline, icon: "xmark") {
@@ -639,6 +672,8 @@ struct ColorMatcherView: View {
         switch viewModel.state {
         case .capturing:
             return "Match a real-world color"
+        case .picking:
+            return "Pick the exact color"
         case .sampleLocked:
             return "Sample captured"
         case .analyzing:
@@ -656,6 +691,8 @@ struct ColorMatcherView: View {
         switch viewModel.state {
         case .capturing:
             return cameraIntroCopy
+        case .picking:
+            return "Drag to find the exact color you want to match."
         case .sampleLocked:
             return "We locked the captured color and are about to compare it across Benjamin Moore and Sherwin-Williams."
         case .analyzing:
