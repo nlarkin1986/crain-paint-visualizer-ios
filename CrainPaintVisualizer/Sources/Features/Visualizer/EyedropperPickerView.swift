@@ -14,6 +14,9 @@ struct EyedropperPickerView: View {
     @State private var currentViewSize: CGSize = .zero
     @AccessibilityFocusState private var loupeIsFocused: Bool
 
+    /// Cached CIImage to avoid re-creating from UIImage on every drag frame
+    @State private var cachedCIImage: CIImage?
+
     private let loupeDiameter: CGFloat = 130
     private let loupeOffset: CGFloat = 80
 
@@ -22,11 +25,7 @@ struct EyedropperPickerView: View {
             let viewSize = geometry.size
 
             ZStack {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: viewSize.width, height: viewSize.height)
-                    .clipped()
+                EyedropperImageLayer(image: image, viewSize: viewSize)
                     .contentShape(Rectangle())
                     .gesture(
                         DragGesture(minimumDistance: 0)
@@ -51,12 +50,12 @@ struct EyedropperPickerView: View {
                     .accessibilityLabel("Color eyedropper")
                     .accessibilityValue("#\(liveSampledHex)")
 
-                    // Thin crosshair lines at the touch point
-                    crosshairOverlay(at: touch, in: viewSize)
+                    EyedropperCrosshairOverlay(point: touch, size: viewSize)
                 }
             }
             .onAppear {
                 currentViewSize = viewSize
+                cachedCIImage = CIImage(image: image)
                 let center = CGPoint(x: viewSize.width / 2, y: viewSize.height / 2)
                 touchLocation = center
                 updateSampledColor(at: center, viewSize: viewSize)
@@ -159,25 +158,6 @@ struct EyedropperPickerView: View {
         )
     }
 
-    // MARK: - Crosshair Overlay
-
-    private func crosshairOverlay(at point: CGPoint, in size: CGSize) -> some View {
-        ZStack {
-            // Horizontal
-            Rectangle()
-                .fill(.white.opacity(0.3))
-                .frame(width: size.width, height: 0.5)
-                .position(x: size.width / 2, y: point.y)
-
-            // Vertical
-            Rectangle()
-                .fill(.white.opacity(0.3))
-                .frame(width: 0.5, height: size.height)
-                .position(x: point.x, y: size.height / 2)
-        }
-        .allowsHitTesting(false)
-    }
-
     // MARK: - Coordinate Conversion
 
     private func computeImageDisplayRect(viewSize: CGSize) {
@@ -220,7 +200,11 @@ struct EyedropperPickerView: View {
 
     private func updateSampledColor(at point: CGPoint, viewSize: CGSize) {
         let normalized = viewPointToNormalized(point, viewSize: viewSize)
-        if let hex = PixelColorSampler.samplePixelColor(from: image, at: normalized) {
+        if let hex = PixelColorSampler.samplePixelColor(
+            from: cachedCIImage,
+            imageSize: image.size,
+            at: normalized
+        ) {
             liveSampledHex = hex
         }
     }
@@ -241,5 +225,42 @@ struct EyedropperPickerView: View {
 
         let clampedX = max(loupeDiameter / 2 + 8, min(touch.x, size.width - loupeDiameter / 2 - 8))
         return CGPoint(x: clampedX, y: y)
+    }
+}
+
+/// Extracted as a dedicated view so SwiftUI can diff it independently
+/// and skip re-rendering when only the touch position changes.
+private struct EyedropperImageLayer: View {
+    let image: UIImage
+    let viewSize: CGSize
+
+    var body: some View {
+        Image(uiImage: image)
+            .resizable()
+            .scaledToFill()
+            .frame(width: viewSize.width, height: viewSize.height)
+            .clipped()
+    }
+}
+
+/// Extracted crosshair overlay as a dedicated view to avoid rebuilding
+/// the parent view hierarchy on every drag frame.
+private struct EyedropperCrosshairOverlay: View {
+    let point: CGPoint
+    let size: CGSize
+
+    var body: some View {
+        ZStack {
+            Rectangle()
+                .fill(.white.opacity(0.3))
+                .frame(width: size.width, height: 0.5)
+                .position(x: size.width / 2, y: point.y)
+
+            Rectangle()
+                .fill(.white.opacity(0.3))
+                .frame(width: 0.5, height: size.height)
+                .position(x: point.x, y: size.height / 2)
+        }
+        .allowsHitTesting(false)
     }
 }

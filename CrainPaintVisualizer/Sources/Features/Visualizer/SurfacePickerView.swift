@@ -78,7 +78,7 @@ struct SurfacePickerView: View {
                     }
                 }
                 .frame(width: 56, height: 56)
-                .clipShape(RoundedRectangle(cornerRadius: theme.radiusMD))
+                .clipShape(.rect(cornerRadius: theme.radiusMD))
 
                 VStack(alignment: .leading, spacing: theme.space4) {
                     Text("Your selections")
@@ -118,7 +118,7 @@ struct SurfacePickerView: View {
                         .fill(visualizerVM.selectedSurface == .custom ? theme.primary.opacity(0.1) : theme.muted)
                         .frame(width: 48, height: 48)
                     Image(systemName: "paintpalette")
-                        .font(.system(size: 20))
+                        .font(theme.heading2)
                         .foregroundStyle(visualizerVM.selectedSurface == .custom ? theme.primary : theme.mutedForeground)
                 }
 
@@ -134,12 +134,12 @@ struct SurfacePickerView: View {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 12))
+                    .font(theme.micro)
                     .foregroundStyle(theme.mutedForeground)
             }
             .padding(theme.spacingMD)
             .background(visualizerVM.selectedSurface == .custom ? theme.primary.opacity(0.05) : theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: theme.radiusLG))
+            .clipShape(.rect(cornerRadius: theme.radiusLG))
             .overlay(
                 RoundedRectangle(cornerRadius: theme.radiusLG)
                     .stroke(
@@ -171,7 +171,7 @@ private struct SurfaceTile: View {
                         .fill(isSelected ? theme.primary.opacity(0.1) : theme.muted)
                         .frame(width: 48, height: 48)
                     Image(systemName: surface.iconName)
-                        .font(.system(size: 22))
+                        .font(theme.heading2)
                         .foregroundStyle(isSelected ? theme.primary : theme.mutedForeground)
                 }
                 Text(surface.rawValue)
@@ -183,7 +183,7 @@ private struct SurfaceTile: View {
             .frame(maxWidth: .infinity)
             .frame(height: 100)
             .background(isSelected ? theme.primary.opacity(0.05) : theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: theme.radiusLG))
+            .clipShape(.rect(cornerRadius: theme.radiusLG))
             .overlay(
                 RoundedRectangle(cornerRadius: theme.radiusLG)
                     .stroke(isSelected ? theme.primary : theme.border, lineWidth: isSelected ? 2 : 1)

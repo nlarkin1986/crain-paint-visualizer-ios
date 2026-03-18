@@ -855,7 +855,7 @@ struct ColorMatcherView: View {
                     toggleFavorite(match)
                 } label: {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(theme.bodyDefault.weight(.semibold))
                         .foregroundStyle(isFavorite ? Color.red : theme.primary)
                         .frame(width: 44, height: 44)
                         .background(isFavorite ? Color.red.opacity(0.1) : theme.secondary)
@@ -901,7 +901,7 @@ struct ColorMatcherView: View {
     private func focusStatusPill(text: String, icon: String) -> some View {
         HStack(spacing: theme.space8) {
             Image(systemName: icon)
-                .font(.system(size: 13, weight: .semibold))
+                .font(theme.captionSmall.weight(.semibold))
             Text(text)
                 .font(theme.captionSmall.weight(.semibold))
         }
@@ -915,7 +915,7 @@ struct ColorMatcherView: View {
     private func chromeButton(symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: 15, weight: .semibold))
+                .font(theme.bodySmall.weight(.semibold))
                 .foregroundStyle(.white)
                 .frame(width: 44, height: 44)
                 .background(.black.opacity(0.34))

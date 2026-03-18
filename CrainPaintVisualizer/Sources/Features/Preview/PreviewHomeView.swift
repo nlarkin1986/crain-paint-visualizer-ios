@@ -134,7 +134,7 @@ struct PreviewHomeView: View {
 
                     if visualizerVM.hasPhoto {
                         Image(systemName: "photo")
-                            .font(.system(size: 18, weight: .semibold))
+                            .font(theme.bodyLarge.weight(.semibold))
                             .foregroundStyle(theme.primary)
                             .frame(width: 44, height: 44)
                             .background(theme.primary.opacity(0.1))
@@ -171,7 +171,7 @@ struct PreviewHomeView: View {
                             .frame(width: 52, height: 52)
                             .overlay(
                                 Image(systemName: action.icon)
-                                    .font(.system(size: 20, weight: .semibold))
+                                    .font(theme.heading2.weight(.semibold))
                                     .foregroundStyle(action.accent)
                             )
 
@@ -188,7 +188,7 @@ struct PreviewHomeView: View {
                         Spacer(minLength: 0)
 
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(theme.caption.weight(.semibold))
                             .foregroundStyle(theme.textTertiary)
                     }
                     .padding(theme.space16)
@@ -269,7 +269,7 @@ struct PreviewHomeView: View {
     private func previewMetric(icon: String, title: String) -> some View {
         HStack(spacing: theme.space8) {
             Image(systemName: icon)
-                .font(.system(size: 12, weight: .semibold))
+                .font(theme.micro.weight(.semibold))
             Text(title)
                 .font(theme.captionSmall)
                 .lineLimit(1)

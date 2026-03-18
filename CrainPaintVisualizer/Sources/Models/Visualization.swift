@@ -374,7 +374,7 @@ enum VisualizationImagePreset: Hashable, Sendable {
     }
 }
 
-struct VisualizationShareLinks: Equatable {
+struct VisualizationShareLinks: Equatable, Sendable {
     let sharePageURL: URL
     let designCardURL: URL
 }
@@ -509,12 +509,8 @@ actor VisualizationImageRepository {
         return UIImage(cgImage: cgImage)
     }
 
-    private static func runOffMain<T>(_ operation: @escaping () -> T) async -> T {
-        await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                continuation.resume(returning: operation())
-            }
-        }
+    private nonisolated static func runOffMain<T: Sendable>(_ operation: @Sendable () -> T) async -> T {
+        operation()
     }
 }
 

@@ -36,11 +36,11 @@ struct StepProgressView: View {
                             )
                         if index < currentStep {
                             Image(systemName: "checkmark")
-                                .font(.system(size: 14, weight: .bold))
+                                .font(theme.caption.weight(.bold))
                                 .foregroundStyle(.white)
                         } else if let icons, index < icons.count {
                             Image(systemName: icons[index])
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(theme.caption.weight(.semibold))
                                 .foregroundStyle(index == currentStep ? theme.primary : theme.mutedForeground)
                         } else {
                             Text("\(index + 1)")
@@ -85,7 +85,7 @@ struct StepProgressView: View {
                 HStack(spacing: theme.space4) {
                     if index < currentStep {
                         Image(systemName: "checkmark")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(theme.micro.weight(.bold))
                     }
                     Text(step)
                         .font(theme.label)

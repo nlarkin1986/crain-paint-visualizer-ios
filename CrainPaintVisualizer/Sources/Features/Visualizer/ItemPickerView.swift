@@ -43,7 +43,7 @@ struct ItemPickerView: View {
                                         HStack(spacing: 4) {
                                             if filter == .match {
                                                 Image(systemName: "camera")
-                                                    .font(.system(size: 12))
+                                                    .font(theme.micro)
                                             }
                                             Text(filter.rawValue)
                                                 .font(theme.subhead)
@@ -217,7 +217,7 @@ private struct ColorSwatchCard: View {
                                     .fill(theme.actionPrimary)
                                     .frame(width: 24, height: 24)
                                 Image(systemName: "checkmark")
-                                    .font(.system(size: 12, weight: .bold))
+                                    .font(theme.micro.weight(.bold))
                                     .foregroundStyle(theme.actionPrimaryText)
                             }
                             .padding(6)

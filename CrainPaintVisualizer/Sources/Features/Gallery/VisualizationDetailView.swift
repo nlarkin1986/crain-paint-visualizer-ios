@@ -267,7 +267,7 @@ struct VisualizationDetailView: View {
                     toggleFavorite()
                 } label: {
                     Image(systemName: favoritesVM.isFavorite(paintColor) ? "heart.fill" : "heart")
-                        .font(.system(size: 24))
+                        .font(theme.heading1)
                         .foregroundStyle(favoritesVM.isFavorite(paintColor) ? .red : theme.primary)
                         .frame(width: 44, height: 44)
                         .background(theme.primary.opacity(0.1))
@@ -356,7 +356,7 @@ struct VisualizationDetailView: View {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(theme.micro.weight(.semibold))
                     .foregroundStyle(theme.mutedForeground)
             }
             .padding(theme.space16)
@@ -496,7 +496,7 @@ private struct ActionTile: View {
         Button(action: action) {
             VStack(spacing: theme.spacingSM) {
                 Image(systemName: icon)
-                    .font(.system(size: 20))
+                    .font(theme.heading2)
                     .foregroundStyle(theme.primary)
                 Text(label)
                     .font(theme.micro)

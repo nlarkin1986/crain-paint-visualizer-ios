@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 protocol RoomProjectStore {
     func loadLibrary() async throws -> RoomProjectLibrary
@@ -8,6 +9,7 @@ protocol RoomProjectStore {
 }
 
 actor FileRoomProjectStore: RoomProjectStore {
+    private static let logger = Logger(subsystem: "com.crainpainting", category: "RoomProjectStore")
     private let libraryURL: URL
     private let photosDirectory: URL
 
@@ -47,12 +49,16 @@ actor FileRoomProjectStore: RoomProjectStore {
 
     func clearLibrary() async throws {
         if FileManager.default.fileExists(atPath: libraryURL.path) {
-            try? FileManager.default.removeItem(at: libraryURL)
+            do { try FileManager.default.removeItem(at: libraryURL) }
+            catch { Self.logger.warning("Failed to remove library: \(error.localizedDescription)") }
         }
 
         if FileManager.default.fileExists(atPath: photosDirectory.path) {
-            let contents = try? FileManager.default.contentsOfDirectory(at: photosDirectory, includingPropertiesForKeys: nil)
-            contents?.forEach { try? FileManager.default.removeItem(at: $0) }
+            let contents = (try? FileManager.default.contentsOfDirectory(at: photosDirectory, includingPropertiesForKeys: nil)) ?? []
+            for item in contents {
+                do { try FileManager.default.removeItem(at: item) }
+                catch { Self.logger.warning("Failed to remove \(item.lastPathComponent): \(error.localizedDescription)") }
+            }
         }
     }
 }

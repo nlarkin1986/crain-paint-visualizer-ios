@@ -302,7 +302,7 @@ struct MoreHomeView: View {
     private func infoPill(icon: String, text: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 11, weight: .semibold))
+                .font(theme.micro.weight(.semibold))
             Text(text)
                 .font(theme.captionSmall)
                 .fontWeight(.semibold)
@@ -365,7 +365,7 @@ private struct MoreActionRow: View {
                     .frame(width: 42, height: 42)
                     .overlay(
                         Image(systemName: systemImage)
-                            .font(.system(size: 17, weight: .semibold))
+                            .font(theme.heading3.weight(.semibold))
                             .foregroundStyle(theme.primary)
                     )
 
@@ -382,7 +382,7 @@ private struct MoreActionRow: View {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(theme.micro.weight(.semibold))
                     .foregroundStyle(theme.mutedForeground)
             }
             .padding(theme.space16)

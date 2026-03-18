@@ -183,7 +183,7 @@ struct DirectionPickerView: View {
                         .frame(width: 52, height: 52)
                         .overlay(
                             Image(systemName: "paintpalette")
-                                .font(.system(size: 20, weight: .semibold))
+                                .font(theme.heading2.weight(.semibold))
                                 .foregroundStyle(theme.primary)
                         )
 
@@ -200,12 +200,12 @@ struct DirectionPickerView: View {
                     Spacer(minLength: 0)
 
                     Image(systemName: "chevron.up.chevron.down")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(theme.captionSmall.weight(.semibold))
                         .foregroundStyle(theme.textTertiary)
                 }
                 .padding(theme.space16)
                 .background(theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: theme.radiusLarge))
+                .clipShape(.rect(cornerRadius: theme.radiusLarge))
                 .overlay(
                     RoundedRectangle(cornerRadius: theme.radiusLarge)
                         .stroke(theme.borderSubtle, lineWidth: 1)
@@ -237,7 +237,7 @@ struct DirectionPickerView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(theme.space16)
         .background(theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: theme.radiusLarge))
+        .clipShape(.rect(cornerRadius: theme.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: theme.radiusLarge)
                 .stroke(theme.borderSubtle, lineWidth: 1)
@@ -257,7 +257,7 @@ struct DirectionPickerView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(theme.space16)
         .background(theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: theme.radiusLarge))
+        .clipShape(.rect(cornerRadius: theme.radiusLarge))
         .overlay(
             RoundedRectangle(cornerRadius: theme.radiusLarge)
                 .stroke(theme.borderSubtle, lineWidth: 1)
@@ -337,7 +337,7 @@ private struct DirectionColorCard: View {
                     .frame(height: 112)
                     .overlay(alignment: .topTrailing) {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "plus.circle.fill")
-                            .font(.system(size: 20, weight: .semibold))
+                            .font(theme.heading2.weight(.semibold))
                             .foregroundStyle(isSelected ? .white : theme.foreground.opacity(canSelect ? 0.9 : 0.35))
                             .padding(10)
                     }
@@ -355,7 +355,7 @@ private struct DirectionColorCard: View {
             }
             .padding(theme.space12)
             .background(isSelected ? theme.primary.opacity(0.08) : theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: theme.radiusXL))
+            .clipShape(.rect(cornerRadius: theme.radiusXL))
             .overlay(
                 RoundedRectangle(cornerRadius: theme.radiusXL)
                     .stroke(isSelected ? theme.primary : theme.borderSubtle, lineWidth: isSelected ? 2 : 1)
@@ -393,7 +393,7 @@ private struct SelectedDirectionCard: View {
             Button(action: remove) {
                 Label("Remove \(color.name)", systemImage: "xmark.circle.fill")
                     .labelStyle(.iconOnly)
-                    .font(.system(size: 18))
+                    .font(theme.bodyLarge)
                     .foregroundStyle(theme.textTertiary)
                     .frame(width: 44, height: 44)
             }
@@ -402,7 +402,7 @@ private struct SelectedDirectionCard: View {
         }
         .padding(theme.space12)
         .background(theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: theme.radiusXL))
+        .clipShape(.rect(cornerRadius: theme.radiusXL))
         .overlay(
             RoundedRectangle(cornerRadius: theme.radiusXL)
                 .stroke(theme.borderSubtle, lineWidth: 1)
@@ -452,12 +452,12 @@ private struct BrandBrowseSheet: View {
                                     Spacer(minLength: 0)
 
                                     Image(systemName: "plus.circle.fill")
-                                        .font(.system(size: 20, weight: .semibold))
+                                        .font(theme.heading2.weight(.semibold))
                                         .foregroundStyle(theme.primary)
                                 }
                                 .padding(theme.space12)
                                 .background(theme.card)
-                                .clipShape(RoundedRectangle(cornerRadius: theme.radiusLarge))
+                                .clipShape(.rect(cornerRadius: theme.radiusLarge))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: theme.radiusLarge)
                                         .stroke(theme.borderSubtle, lineWidth: 1)

@@ -148,7 +148,7 @@ struct FavoritesView: View {
                 .frame(width: 72, height: 72)
                 .overlay(
                     Image(systemName: "heart.slash")
-                        .font(.system(size: 28, weight: .semibold))
+                        .font(theme.displayMedium.weight(.semibold))
                         .foregroundStyle(theme.primary)
                 )
 
@@ -179,7 +179,7 @@ struct FavoritesView: View {
     private func statPill(icon: String, text: String, foreground: Color, background: Color) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 11, weight: .semibold))
+                .font(theme.micro.weight(.semibold))
             Text(text)
                 .font(theme.captionSmall)
                 .fontWeight(.semibold)
@@ -246,7 +246,7 @@ private struct FavoriteColorCard: View {
 
             Button(action: onUnfavorite) {
                 Image(systemName: "heart.fill")
-                    .font(.system(size: 16, weight: .bold))
+                    .font(theme.bodyDefault.weight(.bold))
                     .foregroundStyle(.red)
                     .frame(width: 44, height: 44)
                     .background(Color.cBackgroundElevated.opacity(0.96))

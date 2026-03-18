@@ -6,8 +6,19 @@ struct PixelColorSampler {
 
     private static let context = CIContext(options: [.workingColorSpace: NSNull()])
 
+    /// Sample a single pixel color from a UIImage (convenience — creates CIImage each call).
     static func samplePixelColor(from image: UIImage, at normalizedPoint: CGPoint) -> String? {
         guard let ciImage = CIImage(image: image) else { return nil }
+        return samplePixelColor(from: ciImage, imageSize: image.size, at: normalizedPoint)
+    }
+
+    /// Sample a single pixel color using a pre-cached CIImage (avoids repeated CIImage creation).
+    static func samplePixelColor(
+        from ciImage: CIImage?,
+        imageSize: CGSize,
+        at normalizedPoint: CGPoint
+    ) -> String? {
+        guard let ciImage else { return nil }
         let extent = ciImage.extent.integral
         guard !extent.isEmpty else { return nil }
 

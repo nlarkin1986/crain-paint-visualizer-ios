@@ -62,7 +62,7 @@ struct WelcomeView: View {
 
                         HStack(spacing: theme.space8) {
                             Image(systemName: "shield.checkered")
-                                .font(.system(size: 12))
+                                .font(theme.micro)
                             Text("Start with previews. Add expert guidance only when you want a final call.")
                                 .font(theme.micro)
                         }

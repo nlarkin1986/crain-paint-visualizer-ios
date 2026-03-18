@@ -141,7 +141,7 @@ struct PhotoUploadView: View {
                 // Inline tip
                 HStack(alignment: .top, spacing: theme.space8) {
                     Image(systemName: "lightbulb.fill")
-                        .font(.system(size: 14))
+                        .font(theme.caption)
                         .foregroundStyle(theme.primary.opacity(0.7))
                     Text("Use even lighting for the most believable preview")
                         .font(theme.captionSmall)
@@ -153,7 +153,7 @@ struct PhotoUploadView: View {
             .padding(theme.space24)
             .frame(maxWidth: .infinity)
             .background(theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: theme.radiusXL))
+            .clipShape(.rect(cornerRadius: theme.radiusXL))
             .overlay(
                 RoundedRectangle(cornerRadius: theme.radiusXL)
                     .stroke(theme.border.opacity(0.8), lineWidth: 1)
@@ -182,7 +182,7 @@ struct PhotoUploadView: View {
                     .fill(theme.primary.opacity(0.12))
                     .frame(width: 48, height: 48)
                 Image(systemName: icon)
-                    .font(.system(size: 20))
+                    .font(theme.heading2)
                     .foregroundStyle(theme.primary)
             }
             Text(label)
@@ -192,7 +192,7 @@ struct PhotoUploadView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, theme.spacingMD)
         .background(theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: theme.radiusMD))
+        .clipShape(.rect(cornerRadius: theme.radiusMD))
         .overlay(
             RoundedRectangle(cornerRadius: theme.radiusMD)
                 .stroke(theme.border, lineWidth: 1)

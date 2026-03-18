@@ -114,7 +114,7 @@ struct SampleOutputView: View {
                     dismiss()
                 } label: {
                     Image(systemName: "chevron.left")
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(theme.heading3.weight(.semibold))
                         .foregroundStyle(.white)
                         .frame(width: 44, height: 44)
                         .background(.black.opacity(0.34))
@@ -153,7 +153,7 @@ struct SampleOutputView: View {
                 playerVM.togglePlay()
             } label: {
                 Image(systemName: playerVM.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.system(size: 28, weight: .bold))
+                    .font(theme.displayMedium.weight(.bold))
                     .foregroundStyle(.white)
                     .frame(width: 84, height: 84)
                     .background(theme.primary.opacity(0.92))
@@ -312,7 +312,7 @@ struct SampleOutputView: View {
                 Spacer(minLength: 0)
 
                 Image(systemName: "arrow.right")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(theme.bodyDefault.weight(.semibold))
                     .foregroundStyle(theme.actionCTAText)
             }
             .padding(.horizontal, theme.space20)

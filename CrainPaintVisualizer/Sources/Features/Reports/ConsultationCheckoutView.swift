@@ -107,7 +107,7 @@ struct ConsultationCheckoutView: View {
             } label: {
                 Label("Back", systemImage: "chevron.left")
                     .labelStyle(.iconOnly)
-                    .font(.system(size: 17, weight: .semibold))
+                    .font(theme.heading3.weight(.semibold))
                     .foregroundStyle(theme.foreground)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
@@ -163,7 +163,7 @@ struct ConsultationCheckoutView: View {
                 Spacer()
 
                 Text("stripe")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(theme.micro.weight(.bold))
                     .foregroundStyle(Color(hex: "635BFF"))
             }
 
@@ -178,7 +178,7 @@ struct ConsultationCheckoutView: View {
                     .frame(width: 62, height: 62)
                     .overlay(
                         Image(systemName: "person.crop.circle.badge.checkmark")
-                            .font(.system(size: 24, weight: .semibold))
+                            .font(theme.heading1.weight(.semibold))
                             .foregroundStyle(theme.primary)
                     )
 
@@ -285,11 +285,11 @@ struct ConsultationCheckoutView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "applelogo")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(theme.bodyDefault.weight(.semibold))
                     Image(systemName: "creditcard.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(theme.bodySmall.weight(.semibold))
                     Text("Apple Pay or Card")
-                        .font(.system(size: 18, weight: .semibold))
+                        .font(theme.bodyLarge.weight(.semibold))
                 }
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
@@ -426,7 +426,7 @@ struct ConsultationCheckoutView: View {
                         .tracking(2)
                         .textCase(.uppercase)
                     Image(systemName: "lock.fill")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(theme.caption.weight(.bold))
                 }
                 .foregroundStyle(theme.actionPrimaryText)
                 .frame(maxWidth: .infinity)
@@ -471,7 +471,7 @@ struct ConsultationCheckoutView: View {
                     .fill(theme.primary.opacity(0.1))
                     .frame(width: 42, height: 42)
                 Image(systemName: icon)
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(theme.bodyLarge.weight(.semibold))
                     .foregroundStyle(theme.primary)
             }
 
@@ -740,7 +740,7 @@ private struct CheckoutSuccessView: View {
     private func timelineStep(icon: String, title: String, detail: String) -> some View {
         HStack(spacing: theme.spacingSM) {
             Image(systemName: icon)
-                .font(.system(size: 16))
+                .font(theme.bodyDefault)
                 .foregroundStyle(theme.primary)
                 .frame(width: 32, height: 32)
                 .background(theme.primary.opacity(0.1))

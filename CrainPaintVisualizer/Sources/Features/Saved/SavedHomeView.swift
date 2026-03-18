@@ -193,7 +193,7 @@ struct SavedHomeView: View {
                                 Spacer()
 
                                 Image(systemName: "chevron.right")
-                                    .font(.system(size: 12, weight: .semibold))
+                                    .font(theme.micro.weight(.semibold))
                                     .foregroundStyle(theme.mutedForeground)
                             }
                             .padding(theme.space16)
@@ -1106,7 +1106,7 @@ private struct SavedPreviewShareSheet: View {
             Spacer(minLength: 0)
 
             Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
+                .font(theme.micro.weight(.semibold))
                 .foregroundStyle(theme.mutedForeground)
         }
         .padding(theme.space16)
@@ -1481,9 +1481,9 @@ struct SavedPreviewDesignCardView: View {
     private func cardChip(title: String, systemImage: String) -> some View {
         HStack(spacing: 8) {
             Image(systemName: systemImage)
-                .font(.system(size: 16, weight: .semibold))
+                .font(theme.bodyDefault.weight(.semibold))
             Text(title)
-                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .font(theme.bodyDefault.weight(.semibold))
                 .lineLimit(1)
         }
         .foregroundStyle(.white)

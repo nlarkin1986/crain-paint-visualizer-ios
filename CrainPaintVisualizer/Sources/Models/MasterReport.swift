@@ -1,6 +1,6 @@
 import Foundation
 
-struct MasterReport: Identifiable, Hashable, Codable {
+struct MasterReport: Identifiable, Hashable, Codable, Sendable {
     let id: String
     var projectID: String? = nil
     var orderID: String? = nil
@@ -23,7 +23,7 @@ struct MasterReport: Identifiable, Hashable, Codable {
     var recommendations: [RoomRecommendation]
 }
 
-enum ReportStatus: String, Hashable, Codable {
+enum ReportStatus: String, Hashable, Codable, Sendable {
     case generating
     case ready
     case failed
@@ -32,7 +32,7 @@ enum ReportStatus: String, Hashable, Codable {
     var isGenerating: Bool { self == .generating }
 }
 
-struct RoomRecommendation: Identifiable, Hashable, Codable {
+struct RoomRecommendation: Identifiable, Hashable, Codable, Sendable {
     let id: String
     let roomName: String
     let beforeTitle: String
@@ -45,7 +45,7 @@ struct RoomRecommendation: Identifiable, Hashable, Codable {
     let rationale: String
 }
 
-struct ConsultationPackage: Identifiable, Hashable, Codable {
+struct ConsultationPackage: Identifiable, Hashable, Codable, Sendable {
     let id: String
     let name: String
     let price: Decimal

@@ -3,6 +3,7 @@ import PhotosUI
 
 struct FullscreenImageViewer: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(Theme.self) private var theme
     let image: Image
     let title: String
     var uiImage: UIImage?
@@ -74,7 +75,7 @@ struct FullscreenImageViewer: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .font(.system(size: 30))
+                            .font(theme.displayMedium)
                             .symbolRenderingMode(.palette)
                             .foregroundStyle(.white, .white.opacity(0.3))
                             .frame(width: 44, height: 44)
@@ -105,22 +106,24 @@ struct FullscreenImageViewer: View {
                         } label: {
                             VStack(spacing: 6) {
                                 Image(systemName: "square.and.arrow.down")
-                                    .font(.system(size: 20, weight: .semibold))
+                                    .font(theme.heading2)
                                 Text("Save")
-                                    .font(.caption2.weight(.medium))
+                                    .font(theme.captionSmall)
                             }
                             .foregroundStyle(.white)
                         }
+                        .accessibilityLabel("Save image to Photos")
 
                         ShareLink(item: SwiftUIImageTransferable(image: shareImage), preview: SharePreview(title, image: Image(uiImage: shareImage))) {
                             VStack(spacing: 6) {
                                 Image(systemName: "square.and.arrow.up")
-                                    .font(.system(size: 20, weight: .semibold))
+                                    .font(theme.heading2)
                                 Text("Share")
-                                    .font(.caption2.weight(.medium))
+                                    .font(theme.captionSmall)
                             }
                             .foregroundStyle(.white)
                         }
+                        .accessibilityLabel("Share image")
                     }
                     .padding(.vertical, 16)
                     .frame(maxWidth: .infinity)

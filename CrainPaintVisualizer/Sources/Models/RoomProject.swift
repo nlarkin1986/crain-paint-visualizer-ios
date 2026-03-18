@@ -24,7 +24,7 @@ enum PreviewEntryPoint: String, Codable, Hashable, Sendable {
     case browseBrand
 }
 
-enum LibrarySection: String, CaseIterable, Identifiable {
+enum LibrarySection: String, CaseIterable, Identifiable, Sendable {
     case projects = "Projects"
     case colors = "Colors"
     case reports = "Reports"

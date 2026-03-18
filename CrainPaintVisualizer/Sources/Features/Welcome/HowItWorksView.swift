@@ -57,7 +57,7 @@ struct HowItWorksView: View {
             Button(action: onBack) {
                 Label("Close", systemImage: "xmark")
                     .labelStyle(.iconOnly)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(theme.bodyDefault.weight(.semibold))
                     .foregroundStyle(theme.foreground)
                     .frame(width: 44, height: 44)
                     .background(theme.card)

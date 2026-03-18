@@ -67,7 +67,7 @@ struct CustomTabBar: View {
                     }
 
                     Image(systemName: isSelected ? tab.iconFilled : tab.iconOutlined)
-                        .font(.system(size: 20, weight: isSelected ? .semibold : .regular))
+                        .font(theme.heading2.weight(isSelected ? .semibold : .regular))
                         .foregroundStyle(isSelected ? theme.actionPrimaryPressed : theme.textTertiary)
                         .frame(width: 68, height: 32)
                 }

@@ -507,7 +507,7 @@ struct ResultsGalleryView: View {
                 .frame(width: 72, height: 72)
                 .overlay(
                     Image(systemName: "photo.badge.plus")
-                        .font(.system(size: 28, weight: .semibold))
+                        .font(theme.displayMedium.weight(.semibold))
                         .foregroundStyle(theme.primary)
                 )
 

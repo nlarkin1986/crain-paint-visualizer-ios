@@ -155,7 +155,7 @@ struct ExpertHomeView: View {
                 .frame(width: 42, height: 42)
                 .overlay(
                     Image(systemName: icon)
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(theme.heading3.weight(.semibold))
                         .foregroundStyle(theme.primary)
                 )
 

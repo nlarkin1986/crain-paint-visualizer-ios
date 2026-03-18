@@ -111,7 +111,7 @@ struct ComparisonSliderView: View {
             }
             .sensoryFeedback(.impact(weight: .light), trigger: sliderPosition == 0.5)
         }
-        .clipShape(RoundedRectangle(cornerRadius: theme.radiusXL))
+        .clipShape(.rect(cornerRadius: theme.radiusXL))
         .drawingGroup()
         .accessibilityElement()
         .accessibilityLabel("Before and after comparison slider")

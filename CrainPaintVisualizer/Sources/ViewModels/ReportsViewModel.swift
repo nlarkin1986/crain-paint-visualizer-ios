@@ -128,7 +128,7 @@ final class ReportsViewModel {
                 }
             }
         } catch {
-            reports = []
+            // Preserve existing reports — don't clear on transient load errors
         }
     }
 

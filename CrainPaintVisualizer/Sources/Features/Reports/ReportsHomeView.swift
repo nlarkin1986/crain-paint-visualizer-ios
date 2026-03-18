@@ -77,7 +77,7 @@ struct ReportsHomeView: View {
                     Spacer()
 
                     Image(systemName: "arrow.up.right")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(theme.caption.weight(.bold))
                         .foregroundStyle(theme.foreground)
                         .frame(width: 40, height: 40)
                         .background(theme.card.opacity(0.9))
@@ -95,7 +95,7 @@ struct ReportsHomeView: View {
                             .fill(theme.primary.opacity(0.12))
                             .frame(width: 52, height: 52)
                         Image(systemName: "play.fill")
-                            .font(.system(size: 18, weight: .bold))
+                            .font(theme.bodyLarge.weight(.bold))
                             .foregroundStyle(theme.primary)
                     }
 
@@ -140,7 +140,7 @@ struct ReportsHomeView: View {
                 .frame(width: 72, height: 72)
                 .overlay(
                     Image(systemName: "doc.text.magnifyingglass")
-                        .font(.system(size: 28, weight: .semibold))
+                        .font(theme.displayMedium.weight(.semibold))
                         .foregroundStyle(theme.primary)
                 )
 
@@ -191,7 +191,7 @@ struct ReportsHomeView: View {
     private func metaPill(icon: String, text: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 11, weight: .semibold))
+                .font(theme.micro.weight(.semibold))
             Text(text)
                 .font(theme.captionSmall)
                 .fontWeight(.semibold)
@@ -273,7 +273,7 @@ private struct ReportCard: View {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(theme.micro.weight(.semibold))
                     .foregroundStyle(theme.mutedForeground)
             }
             .padding(theme.space12)

@@ -389,7 +389,7 @@ struct HomeView: View {
                 .frame(width: 36, height: 36)
                 .overlay(
                     Image(systemName: icon)
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(theme.caption.weight(.semibold))
                         .foregroundStyle(theme.primary)
                 )
 
@@ -521,7 +521,7 @@ struct HomeView: View {
                                 .frame(width: 42, height: 42)
 
                             Image(systemName: projectSetupSummaryIcon)
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(theme.bodyDefault.weight(.semibold))
                                 .foregroundStyle(iconForeground(for: projectSetupSummaryState))
                         }
 
@@ -551,7 +551,7 @@ struct HomeView: View {
                                 .multilineTextAlignment(.trailing)
 
                             Image(systemName: isProjectSetupExpanded ? "chevron.up.circle.fill" : "chevron.down.circle.fill")
-                                .font(.system(size: 18, weight: .semibold))
+                                .font(theme.bodyLarge.weight(.semibold))
                                 .foregroundStyle(theme.primary)
                         }
                     }
@@ -608,7 +608,7 @@ struct HomeView: View {
                     .frame(width: 38, height: 38)
 
                 Image(systemName: step.iconName)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(theme.bodySmall.weight(.semibold))
                     .foregroundStyle(iconForeground(for: state))
             }
 

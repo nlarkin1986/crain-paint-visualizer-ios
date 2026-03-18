@@ -103,7 +103,7 @@ private struct BrandCard: View {
                             )
 
                         Image(systemName: "paintpalette.fill")
-                            .font(.system(size: 20, weight: .semibold))
+                            .font(theme.heading2)
                             .foregroundStyle(option.accentColor)
                     }
                     .frame(width: 82, height: 82)
@@ -123,12 +123,12 @@ private struct BrandCard: View {
                 Spacer(minLength: theme.space12)
 
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(theme.bodyLarge.weight(.semibold))
                     .foregroundStyle(isSelected ? theme.primary : theme.borderStrong)
             }
             .padding(theme.spacingMD)
             .background(isSelected ? theme.accentSubtle.opacity(0.7) : theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: theme.radiusLG))
+            .clipShape(.rect(cornerRadius: theme.radiusLG))
             .overlay(
                 RoundedRectangle(cornerRadius: theme.radiusLG)
                     .stroke(isSelected ? theme.primary.opacity(0.72) : theme.borderSubtle, lineWidth: isSelected ? 1.5 : 1)

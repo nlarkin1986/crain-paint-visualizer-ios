@@ -318,7 +318,7 @@ struct LibraryHomeView: View {
                 .frame(width: 72, height: 72)
                 .overlay(
                     Image(systemName: icon)
-                        .font(.system(size: 28, weight: .semibold))
+                        .font(theme.displayMedium.weight(.semibold))
                         .foregroundStyle(theme.primary)
                 )
 
@@ -353,7 +353,7 @@ struct LibraryHomeView: View {
     ) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 11, weight: .semibold))
+                .font(theme.micro.weight(.semibold))
             Text(text)
                 .font(theme.captionSmall)
                 .fontWeight(.semibold)
@@ -558,7 +558,7 @@ private struct ProjectCardHero: View {
                     .frame(width: 64, height: 64)
                     .overlay(
                         Image(systemName: "photo")
-                            .font(.system(size: 24, weight: .semibold))
+                            .font(theme.heading1.weight(.semibold))
                             .foregroundStyle(theme.primary)
                     )
                 Text("Preview saved here")
@@ -711,7 +711,7 @@ private struct LibraryReportHero: View {
                     .frame(width: 50, height: 50)
                     .overlay(
                         Image(systemName: report.status.isReady ? "play.fill" : "clock.fill")
-                            .font(.system(size: 17, weight: .bold))
+                            .font(theme.heading3.weight(.bold))
                             .foregroundStyle(.white)
                     )
 

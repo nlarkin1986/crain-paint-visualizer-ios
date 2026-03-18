@@ -147,7 +147,7 @@ struct MasterReportView: View {
                         .frame(width: 48, height: 48)
                         .overlay(
                             Text("CC")
-                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                                .font(theme.friendlyLabel)
                                 .foregroundStyle(theme.actionPrimaryText)
                         )
                 }
@@ -170,12 +170,13 @@ struct MasterReportView: View {
 
                 ShareLink(item: shareText(for: report)) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(theme.heading3)
                         .foregroundStyle(theme.foreground)
                         .frame(width: 44, height: 44)
                         .background(theme.muted)
                         .clipShape(Circle())
                 }
+                .accessibilityLabel("Share report")
             }
 
             HStack {
@@ -244,7 +245,7 @@ struct MasterReportView: View {
                                     .stroke(.white.opacity(0.4), lineWidth: 1.5)
                                     .frame(width: 64, height: 64)
                                 Image(systemName: "play.fill")
-                                    .font(.system(size: 24, weight: .bold))
+                                    .font(theme.heading1)
                                     .foregroundStyle(.white)
                             }
 
@@ -255,7 +256,7 @@ struct MasterReportView: View {
                             // Duration capsule
                             HStack(spacing: 4) {
                                 Image(systemName: "clock")
-                                    .font(.system(size: 10))
+                                    .font(theme.micro)
                                 Text(timeText(report.videoDuration))
                                     .font(theme.captionSmall)
                             }
@@ -394,7 +395,7 @@ private struct RecommendationCard: View {
 
                     Button(action: onToggleFavorite) {
                         Image(systemName: isFavorite ? "heart.fill" : "heart")
-                            .font(.system(size: 18, weight: .semibold))
+                            .font(theme.bodyLarge.weight(.semibold))
                             .foregroundStyle(isFavorite ? Color.red : theme.mutedForeground)
                             .frame(width: 44, height: 44)
                             .background(theme.muted)
@@ -459,7 +460,7 @@ private struct RecommendationCard: View {
                                         endPoint: .bottomTrailing
                                     )
                                     Image(systemName: isAfter ? "sofa.fill" : "photo")
-                                        .font(.system(size: 24, weight: .light))
+                                        .font(theme.heading1.weight(.light))
                                         .foregroundStyle(isAfter ? recommendation.suggestedColor.color.opacity(0.4) : .white.opacity(0.5))
                                 }
                             }

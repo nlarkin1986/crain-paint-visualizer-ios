@@ -192,12 +192,16 @@ struct RemoteVisualizationService: VisualizationService {
         initialStatus: VisualizationRemoteStatus,
         headers: APIClient.Headers
     ) async throws -> VisualizationStatusResponse {
+        guard let client else {
+            throw VisualizationServiceError.notConfigured
+        }
+
         if initialStatus == .failed {
             throw VisualizationServiceError.serverMessage("We couldn't generate this preview. Please try again.")
         }
 
         for attempt in 0..<maxPollAttempts {
-            let status: VisualizationStatusResponse = try await client!.getJSON(
+            let status: VisualizationStatusResponse = try await client.getJSON(
                 "/api/visualizations/\(visualizationID)",
                 headers: headers
             )
